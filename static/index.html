@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Delhi Technical Campus – Campus Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f7ff;
+            --card: #fff;
+            --tint: #eef0ff;
+            --ink: #1d2050;
+            --mut: #666a8f;
+            --line: #e3e6f6;
+            --pri: #3f4096;
+            --acc: #e8670c;
+            --ok: #1b7f55;
+            --bad: #c9372c;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            color: var(--ink);
+            font: 15px/1.5 Manrope, system-ui, -apple-system, "Segoe UI", sans-serif
+        }
+
+        header {
+            flex: none;
+            background: #fff;
+            border-bottom: 3px solid var(--acc)
+        }
+
+        .brand {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 20px;
+            padding: 12px 28px
+        }
+
+        .brand img {
+            height: 108px;
+            width: auto
+        }
+
+        .brand h1 {
+            margin: 0;
+            text-align: center;
+            font-size: clamp(20px, 4.6vw, 50px);
+            font-weight: 800;
+            letter-spacing: .05em;
+            line-height: 1.1;
+            color: var(--pri)
+        }
+
+        .brand p {
+            margin: 6px 0 0;
+            text-align: center;
+            color: var(--mut);
+            font-size: clamp(11px, 1.4vw, 15px)
+        }
+
+        .layout {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 268px 1fr
+        }
+
+        #side {
+            overflow-y: auto;
+            padding: 18px 14px;
+            border-right: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #fff
+        }
+
+        #main {
+            overflow: auto;
+            padding: 22px 26px;
+            background: var(--bg)
+        }
+
+        .view {
+            height: 100%;
+            display: flex;
+            flex-direction: column
+        }
+
+        .view>* {
+            flex: none
+        }
+
+        .view>.fill {
+            flex: 1 1 auto
+        }
+
+        .view.in {
+            animation: in .35s ease both
+        }
+
+        @keyframes in {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+        }
+
+        .seg {
+            display: flex;
+            background: var(--tint);
+            border-radius: 12px;
+            padding: 3px;
+            gap: 2px
+        }
+
+        .seg button {
+            flex: 1;
+            border: 0;
+            background: none;
+            padding: 7px 4px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--mut)
+        }
+
+        .seg button.on {
+            background: var(--pri);
+            color: #fff
+        }
+
+        .who {
+            font-size: 12px;
+            color: var(--mut);
+            display: grid;
+            gap: 4px;
+            margin: 4px 0 8px
+        }
+
+        .nb {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            width: 100%;
+            padding: 10px 12px;
+            border: 0;
+            background: none;
+            border-radius: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            text-align: left
+        }
+
+        .nb i {
+            font-style: normal;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            background: var(--tint);
+            border-radius: 12px;
+            font-size: 18px
+        }
+
+        .nb:hover {
+            background: var(--tint)
+        }
+
+        .nb::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .85) 50%, transparent 70%);
+            transform: translateX(-130%);
+            pointer-events: none
+        }
+
+        .nb:hover::after {
+            animation: flash .75s
+        }
+
+        @keyframes flash {
+            to {
+                transform: translateX(130%)
+            }
+        }
+
+        .nb.on {
+            background: var(--pri);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(63, 64, 150, .28)
+        }
+
+        .nb.on i {
+            background: rgba(255, 255, 255, .2)
+        }
+
+        .lnk {
+            margin-top: auto;
+            border: 0;
+            background: none;
+            color: var(--pri);
+            text-decoration: underline;
+            font-size: 12px;
+            text-align: left;
+            padding: 10px 4px 0
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(63, 64, 150, .06)
+        }
+
+        .card.pop {
+            animation: pop .4s ease
+        }
+
+        @keyframes pop {
+            40% {
+                transform: scale(.975)
+            }
+        }
+
+        .rip {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            margin: -10px;
+            border-radius: 50%;
+            background: var(--pri);
+            opacity: .16;
+            animation: rip .7s ease-out forwards;
+            pointer-events: none
+        }
+
+        @keyframes rip {
+            to {
+                transform: scale(24);
+                opacity: 0
+            }
+        }
+
+        .card h3 {
+            margin: 0 0 12px;
+            font-size: 17px
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            border-left: 6px solid var(--acc)
+        }
+
+        .hero h2 {
+            margin: 0;
+            font-size: clamp(22px, 3vw, 32px)
+        }
+
+        .hero p {
+            margin: 4px 0 0
+        }
+
+        .hero .lg {
+            display: flex;
+            gap: 14px
+        }
+
+        .hero img {
+            height: 92px;
+            width: auto
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))
+        }
+
+        .grid .card {
+            margin: 0
+        }
+
+        .grid {
+            margin-bottom: 16px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px
+        }
+
+        .stats .card {
+            margin: 0;
+            padding: 16px 18px
+        }
+
+        .stat b {
+            display: block;
+            font-size: 30px;
+            font-weight: 800
+        }
+
+        .m {
+            color: var(--mut)
+        }
+
+        .ok {
+            color: var(--ok)
+        }
+
+        .bad {
+            color: var(--bad)
+        }
+
+        .tw {
+            overflow-x: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        th {
+            color: var(--mut);
+            font-weight: 700;
+            font-size: 13px
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            font: inherit;
+            color: inherit
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .btn {
+            background: var(--pri);
+            color: #fff;
+            border: 0;
+            border-radius: 10px;
+            padding: 9px 18px;
+            font-weight: 700
+        }
+
+        .btn.s {
+            padding: 5px 12px;
+            background: none;
+            color: var(--pri);
+            border: 1px solid var(--pri)
+        }
+
+        label {
+            font-size: 13px;
+            color: var(--mut);
+            display: grid;
+            gap: 4px
+        }
+
+        .frm {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            align-items: end;
+            margin-bottom: 12px
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .inl {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .inl input {
+            width: auto
+        }
+
+        .tag {
+            padding: 3px 11px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid currentColor;
+            background: none;
+            display: inline-block
+        }
+
+        button.tag:hover {
+            background: var(--tint)
+        }
+
+        .c {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            color: var(--ink);
+            font-size: 15px
+        }
+
+        .c input {
+            width: auto
+        }
+
+        .certs {
+            margin: 0;
+            padding-left: 18px
+        }
+
+        .certs li {
+            padding: 3px 0
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .chips .tag {
+            color: var(--pri)
+        }
+
+        .sub {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 6px 12px;
+            margin: 6px 0 4px;
+            animation: in .3s ease both
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block
+        }
+
+        .fill {
+            display: flex;
+            flex-direction: column;
+            min-height: 420px
+        }
+
+        .tb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 6px
+        }
+
+        .tb h3 {
+            margin: 0 auto 0 0
+        }
+
+        .inl2 {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .inl2 select {
+            width: auto
+        }
+
+        .sheet {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff
+        }
+
+        .sheet table {
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 100%
+        }
+
+        .sheet th,
+        .sheet td {
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            height: 40px;
+            white-space: nowrap;
+            text-align: center;
+            padding: 0
+        }
+
+        .sheet th {
+            position: sticky;
+            top: 0;
+            background: var(--tint);
+            z-index: 2;
+            color: var(--ink)
+        }
+
+        .sheet th,
+        .sheet .n,
+        .sheet .s1,
+        .sheet .s2,
+        .sheet .sp,
+        .sheet .sq {
+            padding: 0 12px
+        }
+
+        .sheet .n,
+        .sheet .s1,
+        .sheet .s2 {
+            position: sticky;
+            background: #fff;
+            z-index: 1;
+            text-align: left
+        }
+
+        .sheet th.n,
+        .sheet th.s1,
+        .sheet th.s2 {
+            background: var(--tint);
+            z-index: 4
+        }
+
+        .sheet .n {
+            left: 0;
+            min-width: 46px
+        }
+
+        .sheet .s1 {
+            left: 46px;
+            min-width: 140px
+        }
+
+        .sheet .s2 {
+            left: 186px;
+            min-width: 160px
+        }
+
+        .cell {
+            display: block;
+            width: 100%;
+            height: 40px;
+            min-width: 54px;
+            border: 0;
+            font-weight: 800
+        }
+
+        .cell.p {
+            background: #e4f6ec;
+            color: var(--ok)
+        }
+
+        .cell.a {
+            background: #fdeceb;
+            color: var(--bad)
+        }
+
+        .sheet .x {
+            background: #f3f4fa
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s;
+            max-width: 90vw;
+            z-index: 60
+        }
+
+        #toast.on {
+            opacity: 1
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--acc);
+            outline-offset: 2px
+        }
+
+        @media(max-width:760px) {
+            .layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr
+            }
+
+            #side {
+                flex-direction: row;
+                align-items: center;
+                overflow-x: auto;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+                padding: 10px
+            }
+
+            .nb {
+                width: auto;
+                white-space: nowrap
+            }
+
+            .seg {
+                flex: none
+            }
+
+            .who {
+                flex: none;
+                margin: 0
+            }
+
+            .lnk {
+                margin: 0;
+                flex: none
+            }
+
+            .brand {
+                padding: 10px 12px;
+                gap: 10px
+            }
+
+            .brand img {
+                height: 58px
+            }
+
+            #main {
+                padding: 14px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+
+        #login {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: #fff;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            overflow: auto;
+            transition: opacity .7s ease
+        }
+
+        #login.fade {
+            opacity: 0;
+            pointer-events: none
+        }
+
+        #login.off {
+            display: none
+        }
+
+        .lbox {
+            width: min(380px, 100%);
+            text-align: center;
+            display: grid;
+            gap: 14px;
+            justify-items: center
+        }
+
+        #biglogo {
+            width: clamp(170px, 30vh, 260px);
+            height: auto;
+            filter: drop-shadow(0 14px 28px rgba(63, 64, 150, .25));
+            animation: float 4s ease-in-out infinite
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        .lbox h2 {
+            margin: 4px 0 6px;
+            font-size: 22px;
+            letter-spacing: .05em;
+            color: var(--pri);
+            font-weight: 800
+        }
+
+        .lbox form {
+            width: 100%;
+            display: grid;
+            gap: 12px;
+            text-align: left
+        }
+
+        .lbox input {
+            padding: 12px 14px;
+            font-size: 16px
+        }
+
+        .lbox .btn {
+            padding: 12px;
+            font-size: 16px
+        }
+
+        .err {
+            color: var(--bad);
+            font-size: 13px;
+            min-height: 18px;
+            text-align: center
+        }
+
+        .shake {
+            animation: shake .4s
+        }
+
+        @keyframes shake {
+            25% {
+                transform: translateX(-8px)
+            }
+
+            75% {
+                transform: translateX(8px)
+            }
+        }
+
+        .demo {
+            font-size: 12px
+        }
+
+        .demo button {
+            border: 0;
+            background: none;
+            color: var(--pri);
+            text-decoration: underline;
+            padding: 0
+        }
+
+        #demo {
+            display: none;
+            width: 100%;
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: var(--mut);
+            text-align: left
+        }
+
+        .me {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 6px 14px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 6px
+        }
+
+        .av {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--pri);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .sheet .mk {
+            border: 0;
+            border-radius: 0;
+            height: 40px;
+            text-align: center;
+            background: transparent;
+            min-width: 90px
+        }
+
+        .sheet .mk:disabled {
+            background: #f3f4fa
+        }
+
+        .scr {
+            max-height: 300px;
+            overflow-y: auto
+        }
+
+        .ann>div {
+            min-width: 0
+        }
+
+        .ann div,
+        .msg p {
+            white-space: pre-wrap;
+            word-break: break-word
+        }
+
+        .chat {
+            flex: 1;
+            min-height: 220px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 12px
+        }
+
+        .msg {
+            max-width: min(560px, 88%);
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px 14px 14px 4px;
+            padding: 8px 12px;
+            align-self: flex-start;
+            animation: in .25s ease both
+        }
+
+        .msg.me2 {
+            align-self: flex-end;
+            background: var(--tint);
+            border-radius: 14px 14px 4px 14px
+        }
+
+        .msg p {
+            margin: 2px 0 0
+        }
+
+        .mh {
+            font-size: 12px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .lnk2 {
+            border: 0;
+            background: none;
+            color: var(--bad);
+            font-size: 12px;
+            text-decoration: underline;
+            padding: 0
+        }
+
+        .cf {
+            margin-top: 10px
+        }
+
+        .cf input {
+            flex: 1;
+            width: auto
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand"><img id="l1" style="visibility:hidden" alt="Delhi Technical Campus logo">
+            <div>
+                <h1>DELHI TECHNICAL CAMPUS</h1>
+                <p>Campus Portal, affiliated to Guru Gobind Singh Indraprastha University</p>
+            </div>
+            <img id="l2" alt="GGSIP University logo">
+        </div>
+    </header>
+    <div class="layout">
+        <aside id="side"></aside>
+        <main id="main"></main>
+    </div>
+    <div id="login">
+        <div class="lbox"><img id="biglogo" alt="Delhi Technical Campus logo">
+            <h2>DELHI TECHNICAL CAMPUS</h2>
+            <form id="lf"><label>Email or phone number<input name="uid" autocomplete="username" autofocus
+                        required></label><label>Password<input name="pw" type="password" autocomplete="current-password"
+                        required></label>
+                <div class="err" id="err" role="alert"></div><button class="btn">Log in</button>
+            </form>
+            <div class="demo"><button type="button" id="dm">Show demo logins</button></div>
+            <div id="demo">Student: aarav.sharma@dtc.edu.in<br>Faculty: 9000000001<br>Librarian: 9000000002<br>Password
+                for everyone: dtc@campus</div>
+        </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script>
+        const LOGO = { dtc: '/static/dtc.webp', ipu: '/static/ipu.webp' };
+        const J = { 'Content-Type': 'application/json' }, R = '₹', $ = s => document.querySelector(s);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const today = () => new Date().toISOString().slice(0, 10);
+        const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10) };
+        const diff = (a, b) => Math.round((new Date(a) - new Date(b)) / 864e5);
+        const fd8 = d => new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' });
+        let db = { subjects: [], books: [], students: [], assigns: [], exams: [], issues: [], complaints: [], announcements: [], messages: [], log: {} }, last = {};
+        const flat = () => { const o = {}; for (const c of ['students', 'assigns', 'exams', 'books', 'issues', 'complaints', 'announcements']) o[c] = Object.fromEntries(db[c].map(d => [d.id, JSON.stringify(d)])); o.subjects = Object.fromEntries(db.subjects.map(x => [x, JSON.stringify({ id: x })])); o.log = {}; for (const x in db.log) for (const d in db.log[x]) o.log[x + '|' + d] = JSON.stringify({ id: x + '|' + d, sub: x, date: d, p: db.log[x][d] }); return o };
+        async function load() { const r = await fetch('/api/bootstrap'); if (!r.ok) throw 0; const d = await r.json(); db = { subjects: d.subjects || [], books: d.books || [], students: d.students || [], assigns: d.assigns || [], exams: d.exams || [], issues: d.issues || [], complaints: d.complaints || [], announcements: d.announcements || [], messages: d.messages || [], log: {} }; for (const l of d.log || []) { (db.log[l.sub] = db.log[l.sub] || {})[l.date] = l.p } last = flat() }
+        function save() { if (!S.user || S.user.role == 'student') return; const now = flat(), ch = {}; for (const c in now) { const up = []; for (const k in now[c]) if (now[c][k] !== (last[c] || {})[k]) up.push(JSON.parse(now[c][k])); if (up.length) ch[c] = { up } } last = now; if (Object.keys(ch).length) fetch('/api/sync', { method: 'POST', headers: J, body: JSON.stringify(ch) }).then(r => { if (!r.ok) toast('Could not save to the server.') }).catch(() => toast('Server not reachable.')) }
+        const S = { user: null, tab: 'home', sid: 0, sub: null, cur: null, open: null, ex: null };
+        const subs = () => db.subjects;
+        const stu = id => db.students.find(s => s.id == id) || { name: 'Unknown', roll: '-' };
+        const me = () => db.students.find(s => s.id == S.sid) || db.students[0];
+        const pct = (a, t) => t ? Math.round(a / t * 100) : 0;
+        const ac = (s, x) => { let [a, t] = s.att[x] || [0, 0]; const L = db.log[x] || {}; for (const d in L) { const v = L[d][s.id]; if (v !== undefined) { t++; a += v } } return [a, t] };
+        const att = s => { let a = 0, t = 0; subs().forEach(x => { const r = ac(s, x); a += r[0]; t += r[1] }); return pct(a, t) };
+        const closed = a => a.due && today() > a.due;
+        const fine = i => i.returned ? i.fine : Math.max(0, diff(today(), i.due)) * 5;
+        const bk = id => db.books.find(b => b.id == id) || { title: '(removed)' };
+        const opt = (a, f) => a.map(f).join('');
+        const st = (l, v, bad) => `<div class="card stat"><span class="m">${l}</span><b class="${bad ? 'bad' : ''}">${v}</b></div>`;
+        const bars = (d, line) => { const w = 70, W = d.length * w + 20, y = v => 160 - v * 1.5; return `<svg viewBox="0 0 ${W} 190" role="img" aria-label="Bar chart">` + (line ? `<line x1="10" x2="${W}" y1="${y(line)}" y2="${y(line)}" stroke="var(--acc)" stroke-dasharray="4 4"/><text x="${W}" y="${y(line) - 4}" text-anchor="end" font-size="10" fill="var(--acc)">${line}% minimum</text>` : '') + d.map(([l, v], i) => { const x = i * w + 22; return `<rect x="${x}" y="${y(v)}" width="42" height="${v * 1.5}" rx="7" fill="${line && v < line ? 'var(--bad)' : 'var(--pri)'}"/><text x="${x + 21}" y="${y(v) - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${v}</text><text x="${x + 21}" y="178" text-anchor="middle" font-size="11" fill="var(--mut)">${esc(l)}</text>` }).join('') + '</svg>' };
+        const catalog = () => `<div class="tw"><table><tr><th>Title<th>Author<th>Available</tr>${opt(db.books, b => `<tr><td>${esc(b.title)}<td>${esc(b.author)}<td class="${b.copies ? '' : 'bad'}">${b.copies} of ${b.total}`)}</table></div>`;
+        const T = { student: [['home', 'Home', '🏠'], ['att', 'Attendance', '📊'], ['asg', 'Assignments', '📝'], ['ecell', 'E-cell', '🧾'], ['lib', 'Library', '📚'], ['comm', 'Community', '👥'], ['cmp', 'Complaints', '💬']], faculty: [['mark', 'Attendance sheet', '🗓️'], ['ecell', 'E-cell', '🧾'], ['ann', 'Announcements', '📢'], ['comm', 'Community', '👥'], ['stu', 'Students', '🎓'], ['asg', 'Assignments', '📝'], ['cmp', 'Complaints', '💬']], librarian: [['desk', 'Library desk', '📚']] };
+        const cmpList = (l, fac) => l.length ? opt(l, c => `<div class="row"><div><b>${esc(c.text)}</b><div class="m">${fac ? esc(stu(c.sid).name) + ', ' + esc(stu(c.sid).roll) + ', ' : ''}${c.date}</div></div><span><span class="tag ${c.status == 'Open' ? 'bad' : 'ok'}">${c.status}</span> ${fac && c.status == 'Open' ? `<button class="btn s" data-do="resolve" data-id="${c.id}">Mark resolved</button>` : ''}</span></div>`) : '<p class="m">No complaints yet.</p>';
+        const sumTd = (s, x) => { const [a, t] = ac(s, x), p = pct(a, t); return `<td class="sp">${a} of ${t}<td class="sq ${p < 75 ? 'bad' : 'ok'}">${p}%` };
+        const fmt = t => new Date(t).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        const annList = del => db.announcements.length ? [...db.announcements].sort((a, b) => b.id - a.id).map(a => `<div class="row ann"><div><b>${esc(a.title)}</b>${a.date == today() ? ' <span class="tag ok">New</span>' : ''}<div>${esc(a.text)}</div><div class="m">${esc(a.by)}, ${a.date}</div></div>${del ? `<button class="btn s" data-do="delann" data-id="${a.id}">Delete</button>` : ''}</div>`).join('') : '<p class="m">No announcements yet.</p>';
+        const annPanel = () => `<section class="card"><h3>📢 Notifications</h3><div class="scr">${annList()}</div></section>`;
+        const msgHtml = () => db.messages.map(m => { const mine = m.role == S.user.role && m.uid == S.user.id; return `<div class="msg ${mine ? 'me2' : ''}"><div class="mh"><b>${esc(m.name)}</b><span class="tag ${m.role == 'faculty' ? 'ok' : ''}">${m.role == 'faculty' ? 'Faculty' : 'Student'}</span><span class="m">${fmt(m.ts)}</span>${mine || S.user.role == 'faculty' ? `<button class="lnk2" data-do="delmsg" data-id="${m.id}">Delete</button>` : ''}</div><p>${esc(m.text)}</p></div>` }).join('') || '<p class="m">No messages yet. Say hello!</p>';
+        const commView = () => `<section class="card fill"><h3>Community</h3><p class="m">Students and faculty talk here. Everyone in the community can read these messages.</p><div class="chat" id="msgs">${msgHtml()}</div><form class="inl cf" data-act="send"><input name="text" maxlength="500" placeholder="Write a message" autocomplete="off" required><button class="btn">Send</button></form></section>`;
+        function paintMsgs() { const m = $('#msgs'); if (!m) return; const b = m.scrollHeight - m.scrollTop - m.clientHeight < 60; m.innerHTML = msgHtml(); if (b) m.scrollTop = m.scrollHeight }
+        const V = {
+            'student.home'() {
+                const s = me(), o = db.assigns.filter(a => !closed(a) && !a.subs[s.id]).length, h = db.issues.filter(i => i.sid == s.id && !i.returned).length;
+                return `<section class="card hero"><div><h2>Welcome back, ${esc(s.name.split(' ')[0])}</h2><p class="m">Enrollment no. ${esc(s.roll)}, ${esc(s.branch)} semester ${s.sem}</p></div><div class="lg"><img src="${LOGO.dtc}" alt=""><img src="${LOGO.ipu}" alt=""></div></section>
+${annPanel()}<div class="stats">${st('Attendance', att(s) + '%', att(s) < 75)}${st('Assignments open', o)}${st('Books issued', h)}${st('Certificates', s.certs.length)}</div>
+<div class="grid"><section class="card"><h3>Attendance by subject</h3>${bars(subs().map(x => [x, pct(...ac(s, x))]), 75)}</section>
+<section class="card"><h3>Certifications and licences</h3>${s.certs.length ? `<ul class="certs">${s.certs.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<p class="m">Nothing added yet. Faculty can add certificates from the Students page.</p>'}</section></div>`
+            },
+            'student.att'() { const s = me(); return `<section class="card"><h3>Attendance tracker</h3><div class="tw"><table><tr><th>Subject<th>Attended<th>Percent<th>Status</tr>${opt(subs(), x => { const [a, t] = ac(s, x), p = pct(a, t), n = Math.max(0, Math.ceil(3 * t - 4 * a)); return `<tr><td>${esc(x)}<td>${a} of ${t}<td>${p}%<td class="${p < 75 ? 'bad' : 'ok'}">${!t ? 'No classes yet' : p < 75 ? 'Attend the next ' + n + ' classes to reach 75%' : 'On track'}` })}</table></div></section>` },
+            'student.asg'() { const s = me(); return `<section class="card"><h3>Assignments</h3>` + opt(db.assigns, a => { const u = a.subs[s.id], x = closed(a); return `<div class="row"><div><b>${esc(a.title)}</b><div class="m">${esc(a.sub)}, ${a.due ? 'due ' + a.due : 'no due date'}</div></div>` + (u ? `<span class="tag ok">Submitted: ${esc(u.file)}</span>` : x ? `<span class="tag bad">Closed, due date passed</span>` : `<form class="inl" data-act="submit" data-id="${a.id}"><input type="file" name="f" required><button class="btn">Upload</button></form>`) + `</div>` }) + `</section>` },
+            'student.lib'() {
+                const s = me(), m = db.issues.filter(i => i.sid == s.id), t = m.reduce((n, i) => n + fine(i), 0);
+                return `<div class="stats">${st('Books available', db.books.reduce((n, b) => n + b.copies, 0))}${st('Your fines', R + t, t > 0)}</div>
+<section class="card"><h3>Your books</h3>${m.length ? `<div class="tw"><table><tr><th>Book<th>Issued<th>Due<th>Status</tr>${opt(m, i => `<tr><td>${esc(bk(i.bookId).title)}<td>${i.issued}<td>${i.due}<td class="${fine(i) ? 'bad' : ''}">${i.returned ? 'Returned' + (i.fine ? ', fine ' + R + i.fine : '') : fine(i) ? 'Overdue ' + fine(i) / 5 + ' days, fine ' + R + fine(i) : diff(i.due, today()) + ' days left'}`)}</table></div><p class="m">Fine is ${R}5 per day after the due date.</p>` : '<p class="m">No books issued to you.</p>'}</section>
+<section class="card"><h3>Catalogue</h3>${catalog()}</section>`
+            },
+            'student.ecell'() {
+                const s = me(), ex = [...db.exams].sort((a, b) => a.date < b.date ? -1 : 1), past = ex.filter(e => e.date <= today()), pr = past.filter(e => e.hall[s.id] !== 0).length;
+                return `<div class="stats">${st('Exams assigned', ex.length)}${st('Exam hall attendance', pr + ' of ' + past.length)}</div><section class="card"><h3>E-cell: exams and results</h3>${ex.length ? `<div class="tw"><table><tr><th>Exam<th>Subject<th>Date<th>Exam hall<th>Marks</tr>${opt(ex, e => { const m = e.marks[s.id], up = e.date > today(), ab = e.hall[s.id] === 0; return `<tr><td>${esc(e.title)}<td>${esc(e.sub)}<td>${e.date}<td class="${up ? 'm' : ab ? 'bad' : 'ok'}">${up ? 'Upcoming' : ab ? 'Absent' : 'Present'}<td>${up ? '-' : ab ? 'Absent' : m === undefined || m === '' ? 'Awaited' : m + ' / ' + e.max}` })}</table></div>` : '<p class="m">No exams assigned yet.</p>'}</section>`
+            },
+            'faculty.ecell'() {
+                const ex = db.exams, e = ex.find(z => z.id == S.ex) || ex[ex.length - 1]; S.ex = e ? e.id : null;
+                return `<section class="card"><h3>Assign an exam</h3><form data-act="newexam"><div class="frm"><label>Exam name<input name="title" placeholder="Mid-term 2" required></label><label>Subject<input name="sub" list="sl" required></label><label>Date<input type="date" name="date" value="${addDays(today(), 7)}" required></label><label>Maximum marks<input type="number" name="max" value="30" min="1" required></label></div><datalist id="sl">${opt(subs(), x => `<option value="${esc(x)}">`)}</datalist><button class="btn">Assign exam</button></form><p class="m">Type a new subject name to add it to the subject list used everywhere.</p></section>
+<section class="card fill"><div class="tb"><h3>Marks and exam hall attendance</h3>${e ? `<label class="inl2">Exam<select id="exm">${opt(ex, z => `<option value="${z.id}" ${z.id == e.id ? 'selected' : ''}>${esc(z.title)}, ${esc(z.sub)}, ${z.date}`)}</select></label>` : ''}</div>${e ? `<p class="m">Mark each student present or absent in the exam hall, then type marks out of ${e.max}. Changes save instantly.</p><div class="sheet"><table><tr><th class="n">#<th class="s1">Enrollment no.<th class="s2">Name<th>Exam hall<th>Marks (out of ${e.max})</tr>${opt(db.students, (s, i) => { const ab = e.hall[s.id] === 0, m = e.marks[s.id]; return `<tr><td class="n">${i + 1}<td class="s1">${esc(s.roll)}<td class="s2">${esc(s.name)}<td><button class="cell ${ab ? 'a' : 'p'}" data-hall="${s.id}">${ab ? 'A' : 'P'}</button><td><input class="mk" type="number" min="0" max="${e.max}" data-mk="${s.id}" value="${m === undefined ? '' : m}" ${ab ? 'disabled' : ''}>` })}</table></div>` : '<p class="m">Assign an exam to start entering marks.</p>'}</section>`
+            },
+            'student.comm'() { return commView() }, 'faculty.comm'() { return commView() },
+            'faculty.ann'() { return `<section class="card"><h3>Post an announcement</h3><form data-act="newann"><div class="frm"><label>Title<input name="title" maxlength="80" required></label></div><label>Message<textarea name="text" rows="3" maxlength="600" required></textarea></label><p><button class="btn">Publish to all students</button></p></form></section><section class="card"><h3>Published announcements</h3><div class="scr">${annList(1)}</div></section>` },
+            'student.cmp'() { const s = me(); return `<section class="card"><h3>Raise a complaint</h3><form data-act="complain"><label>What happened?<textarea name="text" rows="4" required></textarea></label><p><button class="btn">Send complaint</button></p></form></section><section class="card"><h3>Your complaints</h3>${cmpList(db.complaints.filter(c => c.sid == s.id))}</section>` },
+            'faculty.mark'() {
+                const x = subs().includes(S.sub) ? S.sub : subs()[0], L = db.log[x] || {}, ds = Object.keys(L).sort(); S.cur = x;
+                return `<section class="card fill"><div class="tb"><h3>Attendance sheet</h3><label class="inl2">Subject<select id="sub">${opt(subs(), y => `<option ${y == x ? 'selected' : ''}>${esc(y)}`)}</select></label><form class="inl" data-act="newdate"><input type="date" name="d" value="${today()}" required><button class="btn">Add date column</button></form></div><p class="m">Click a cell to switch between P (present) and A (absent). Changes save instantly and update the student view.</p><div class="sheet"><table><tr><th class="n">#<th class="s1">Enrollment no.<th class="s2">Name${ds.map(d => `<th>${fd8(d)}`).join('')}<th>Present<th>Percent</tr>${opt(db.students, (s, i) => `<tr id="r${s.id}"><td class="n">${i + 1}<td class="s1">${esc(s.roll)}<td class="s2">${esc(s.name)}${ds.map(d => { const v = L[d][s.id]; return v === undefined ? '<td class="x">' : `<td><button class="cell ${v ? 'p' : 'a'}" data-cell="${s.id}|${d}">${v ? 'P' : 'A'}</button>` }).join('')}${sumTd(s, x)}</tr>`)}</table></div></section>`
+            },
+            'faculty.stu'() {
+                return `
+<section class="card"><h3>Add a student</h3><form data-act="addstu"><div class="frm"><label>Name<input name="name" required></label><label>Enrollment no.<input name="roll" required></label><label>Email (student login ID)<input type="email" name="email" required></label><label>Branch<select name="branch">${opt(['CSE', 'IT', 'ECE', 'EEE', 'ME'], x => `<option>${x}`)}</select></label><label>Semester<select name="sem">${opt([1, 2, 3, 4, 5, 6, 7, 8], x => `<option>${x}`)}</select></label></div><button class="btn">Add student</button></form></section>
+<section class="card"><h3>Add a certificate</h3><form data-act="cert"><div class="frm"><label>Student<select name="sid">${opt(db.students, s => `<option value="${s.id}">${esc(s.name)}`)}</select></label><label>Certificate or licence<input name="c" required></label></div><button class="btn">Add certificate</button></form></section>
+<section class="card"><h3>All students</h3><div class="tw"><table><tr><th>Enrollment no.<th>Name<th>Email<th>Branch<th>Attendance<th>Certificates</tr>${opt(db.students, s => `<tr><td>${esc(s.roll)}<td>${esc(s.name)}<td>${esc(s.email)}<td>${esc(s.branch)} ${s.sem}<td>${att(s)}%<td>${s.certs.length}`)}</table></div></section>`
+            },
+            'faculty.asg'() {
+                return `<section class="card"><h3>Publish an assignment</h3><form data-act="newasg"><div class="frm"><label>Title<input name="title" required></label><label>Subject<select name="sub">${opt(subs(), x => `<option>${esc(x)}`)}</select></label><label>Due date<input type="date" id="dd" name="due" value="${addDays(today(), 7)}"></label><label class="c"><input type="checkbox" name="nodue"> No due date</label></div><button class="btn">Publish</button></form><p class="m">Uploads close automatically after the due date. With no due date they stay open.</p></section>
+<section class="card"><h3>Submissions</h3><p class="m">Click the submitted count to see who handed in.</p>${opt(db.assigns, a => { const ids = Object.keys(a.subs); return `<div class="row"><div><b>${esc(a.title)}</b><div class="m">${esc(a.sub)}, ${a.due ? 'due ' + a.due : 'no due date'}</div></div><button class="tag ${closed(a) ? 'bad' : 'ok'}" data-do="togasg" data-id="${a.id}">${ids.length} of ${db.students.length} submitted${closed(a) ? ', closed' : ''}</button></div>` + (S.open == a.id ? `<div class="sub tw">${ids.length ? `<table><tr><th>Enrollment no.<th>Name<th>File<th>Submitted on</tr>${opt(ids, id => `<tr><td>${esc(stu(id).roll)}<td>${esc(stu(id).name)}<td><a href="/api/files/${a.id}/${id}">${esc(a.subs[id].file)}</a><td>${a.subs[id].on}`)}</table>` : '<p class="m">No submissions yet.</p>'}</div>` : '') })}</section>`
+            },
+            'faculty.cmp'() { return `<section class="card"><h3>Complaints from students</h3>${cmpList(db.complaints, 1)}</section>` },
+            'librarian.desk'() {
+                const out = db.issues.filter(i => !i.returned), f = out.reduce((n, i) => n + fine(i), 0);
+                return `<div class="stats">${st('Titles', db.books.length)}${st('Copies on shelf', db.books.reduce((n, b) => n + b.copies, 0))}${st('Books out', out.length)}${st('Fines pending', R + f, f > 0)}</div>
+<section class="card"><h3>Issue a book</h3><form data-act="issue"><div class="frm"><label>Book<select name="b">${opt(db.books.filter(b => b.copies > 0), b => `<option value="${b.id}">${esc(b.title)} (${b.copies} left)`)}</select></label><label>Student<select name="s">${opt(db.students, s => `<option value="${s.id}">${esc(s.name)}, ${esc(s.roll)}`)}</select></label><label>Days allowed<input type="number" name="d" value="14" min="1" max="60"></label></div><button class="btn">Issue book</button></form></section>
+<section class="card"><h3>Books currently issued</h3>${out.length ? `<div class="tw"><table><tr><th>Book<th>Student<th>Due<th>Fine<th></tr>${opt(out, i => `<tr><td>${esc(bk(i.bookId).title)}<td>${esc(stu(i.sid).name)}<td>${i.due}<td class="${fine(i) ? 'bad' : ''}">${R}${fine(i)}<td><button class="btn s" data-do="ret" data-id="${i.id}">Return</button>`)}</table></div>` : '<p class="m">Nothing is out right now.</p>'}</section>
+<section class="card"><h3>Add a book</h3><form data-act="newbook"><div class="frm"><label>Title<input name="t" required></label><label>Author<input name="a" required></label><label>Copies<input type="number" name="n" value="1" min="1" required></label></div><button class="btn">Add to catalogue</button></form></section>
+<section class="card"><h3>Catalogue</h3>${catalog()}</section>`
+            }
+        };
+        const H = {
+            newdate(fd) { const x = S.cur, d = fd.get('d'); db.log[x] = db.log[x] || {}; if (db.log[x][d]) return toast('That date already has a column.'); db.log[x][d] = Object.fromEntries(db.students.map(s => [s.id, 1])); toast('Date added. Everyone starts as present.') },
+            addsub(fd) { const n = fd.get('n').trim(); if (!n) return; if (subs().some(x => x.toLowerCase() == n.toLowerCase())) return toast('That subject already exists.'); db.subjects.push(n); toast('Subject added.') },
+            addstu(fd) { const em = fd.get('email').trim().toLowerCase(); if (db.students.some(s => s.email == em)) return toast('That email already belongs to a student.'); const id = Math.max(0, ...db.students.map(s => s.id)) + 1, a = {}; subs().forEach(x => { a[x] = [0, 0] }); db.students.push({ id, name: fd.get('name').trim(), roll: fd.get('roll').trim(), email: em, branch: fd.get('branch'), sem: +fd.get('sem'), att: a, certs: [] }); toast('Student added. Login ID: ' + em) },
+            cert(fd) { stu(fd.get('sid')).certs.push(fd.get('c').trim()); toast('Certificate added.') },
+            newasg(fd) { const nd = fd.get('nodue'), due = nd ? '' : fd.get('due'); if (!nd && !due) return toast('Pick a due date or tick No due date.'); db.assigns.push({ id: Date.now(), title: fd.get('title').trim(), sub: fd.get('sub'), due, subs: {} }); toast('Assignment published.') },
+            submit(fd, f) { const a = db.assigns.find(x => x.id == f.dataset.id), u = fd.get('f'); if (closed(a)) return toast('Closed. The due date has passed.'); if (!u || !u.name) return toast('Choose a file first.'); const body = new FormData(); body.append('file', u); a.subs[S.sid] = { file: u.name, on: today() }; const undo = m => { delete a.subs[S.sid]; render(); toast(m) }; fetch('/api/assigns/' + a.id + '/submit', { method: 'POST', body }).then(r => { if (!r.ok) undo('Upload rejected. The due date may have passed.') }).catch(() => undo('Server not reachable.')); toast('Submitted.') },
+            complain(fd) { const c = { id: Date.now(), sid: S.sid, text: fd.get('text').trim(), status: 'Open', date: today() }; db.complaints.unshift(c); fetch('/api/complaints', { method: 'POST', headers: J, body: JSON.stringify({ id: c.id, text: c.text }) }).catch(() => toast('Server not reachable.')); toast('Complaint sent.') },
+            issue(fd) { const b = db.books.find(x => x.id == fd.get('b')); if (!b || b.copies < 1) return toast('No copies left.'); b.copies--; db.issues.push({ id: Date.now(), bookId: b.id, sid: +fd.get('s'), issued: today(), due: addDays(today(), +fd.get('d') || 14) }); toast('Book issued. Students now see ' + b.copies + ' left.') },
+            newbook(fd) { const n = +fd.get('n') || 1; db.books.push({ id: Date.now(), title: fd.get('t').trim(), author: fd.get('a').trim(), total: n, copies: n }); toast('Book added.') },
+            newann(fd) { db.announcements.push({ id: Date.now(), title: fd.get('title').trim(), text: fd.get('text').trim(), date: today(), by: S.user.name }); toast('Announcement published. Students see it on their Home page.') },
+            send(fd) { const text = fd.get('text').trim(); if (!text) return; const tmp = { id: Date.now() * 1000, role: S.user.role, uid: S.user.id, name: S.user.name, text, ts: new Date().toISOString() }; db.messages.push(tmp); fetch('/api/messages', { method: 'POST', headers: J, body: JSON.stringify({ text }) }).then(r => { if (!r.ok) throw 0; return r.json() }).then(m => { tmp.id = m.id; tmp.ts = m.ts }).catch(() => { db.messages = db.messages.filter(x => x !== tmp); paintMsgs(); toast('Message not sent.') }) },
+            newexam(fd) { let sub = fd.get('sub').trim().replace(/[.$]/g, ''); if (!sub) return; const f = subs().find(x => x.toLowerCase() == sub.toLowerCase()); if (f) sub = f; else db.subjects.push(sub); const id = Date.now(); db.exams.push({ id, title: fd.get('title').trim(), sub, date: fd.get('date'), max: +fd.get('max') || 30, marks: {}, hall: Object.fromEntries(db.students.map(s => [s.id, 1])) }); S.ex = id; toast('Exam assigned. Students can see it in E-cell.') }
+        };
+        const ACT = { delann(id) { db.announcements = db.announcements.filter(a => a.id != id); fetch('/api/announcements/' + id, { method: 'DELETE' }).catch(() => toast('Server not reachable.')); toast('Announcement removed.') }, delmsg(id) { db.messages = db.messages.filter(m => m.id != id); fetch('/api/messages/' + id, { method: 'DELETE' }).catch(() => toast('Server not reachable.')); toast('Message removed.') }, togasg(id) { S.open = S.open == id ? null : +id }, resolve(id) { db.complaints.find(c => c.id == id).status = 'Resolved'; toast('Marked resolved.') }, ret(id) { const i = db.issues.find(x => x.id == id); i.returned = today(); i.fine = Math.max(0, diff(today(), i.due)) * 5; bk(i.bookId).copies++; toast('Book returned.' + (i.fine ? ' Fine to collect: ' + R + i.fine : '')) }, reset() { if (confirm('Reset all demo data?')) fetch('/api/reset', { method: 'POST' }).then(r => { if (!r.ok) throw 0; return load() }).then(() => { S.open = null; S.sub = null; S.ex = null; render(1); toast('Demo data reset.') }).catch(() => toast('Reset failed.')) }, logout() { fetch('/api/logout', { method: 'POST' }); logout() } };
+        function logout() { S.user = null; $('#side').innerHTML = ''; $('#main').innerHTML = ''; $('#l1').style.visibility = 'hidden'; const b = $('#biglogo'); b.style.visibility = 'visible'; b.style.animation = ''; $('#lf').reset(); $('#err').textContent = ''; $('#login').classList.remove('off', 'fade') }
+        async function login(f) {
+            const r = await fetch('/api/login', { method: 'POST', headers: J, body: JSON.stringify({ uid: f.uid.value, pw: f.pw.value }) }).catch(() => null);
+            if (!r || !r.ok) { $('#err').textContent = r ? 'Incorrect login ID or password.' : 'Cannot reach the server.'; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); return }
+            const u = await r.json(); S.user = { role: u.role, id: u.id, name: u.name }; if (u.role == 'student') S.sid = u.id; try { await load() } catch (e) { $('#err').textContent = 'Could not load your data.'; return } S.tab = T[u.role][0][0]; S.open = null; render(0); enter()
+        }
+        function enter() {
+            const L = $('#login'), big = $('#biglogo'), t = $('#l1'); big.style.animation = 'none'; const a = big.getBoundingClientRect(), b = t.getBoundingClientRect(), c = big.cloneNode(); c.removeAttribute('id'); Object.assign(c.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', zIndex: 70, margin: 0, animation: 'none', filter: 'drop-shadow(0 14px 28px rgba(63,64,150,.25))' }); document.body.appendChild(c); big.style.visibility = 'hidden'; L.classList.add('fade');
+            const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2), sc = b.width / a.width, rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+            const an = c.animate([{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px) scale(${sc}) rotate(${rm ? 0 : 720}deg)` }], { duration: rm ? 1 : 1300, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+            an.onfinish = () => { t.style.visibility = 'visible'; c.remove(); L.classList.add('off') }
+        }
+        let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200) }
+        function render(anim) {
+            const r = S.user.role, u = r == 'student' ? me() : { name: S.user.name };
+            $('#side').innerHTML = `<div class="me"><span class="av">${esc(u.name[0])}</span><div><b>${esc(u.name)}</b><div class="m">${r[0].toUpperCase() + r.slice(1)}</div></div></div>${opt(T[r], ([k, l, ic]) => `<button class="nb ${S.tab == k ? 'on' : ''}" data-tab="${k}"><i>${ic}</i>${l}</button>`)}<button class="nb" data-do="logout"><i>🚪</i>Log out</button>${r == 'faculty' ? '<button class="lnk" data-do="reset">Reset demo data</button>' : ''}`;
+            $('#main').innerHTML = `<div class="view ${anim ? 'in' : ''}">${V[r + '.' + S.tab]()}</div>`; if (anim) $('#main').scrollTop = 0; const ch = $('#msgs'); if (ch) { ch.scrollTop = ch.scrollHeight; const i = $('.cf input'); if (i && !anim) i.focus() }
+        }
+        document.addEventListener('click', e => {
+            const c = e.target.closest('button[data-cell]');
+            if (c) { const [sid, d] = c.dataset.cell.split('|'), x = S.cur, v = db.log[x][d][sid] ^ 1; db.log[x][d][sid] = v; c.className = 'cell ' + (v ? 'p' : 'a'); c.textContent = v ? 'P' : 'A'; const [a, t] = ac(stu(sid), x), p = pct(a, t), tr = c.closest('tr'); tr.querySelector('.sp').textContent = a + ' of ' + t; const q = tr.querySelector('.sq'); q.textContent = p + '%'; q.className = 'sq ' + (p < 75 ? 'bad' : 'ok'); save(); return }
+            const h = e.target.closest('button[data-hall]');
+            if (h) { const ex = db.exams.find(z => z.id == S.ex), sid = h.dataset.hall, v = ex.hall[sid] === 0 ? 1 : 0; ex.hall[sid] = v; h.className = 'cell ' + (v ? 'p' : 'a'); h.textContent = v ? 'P' : 'A'; const i = h.closest('tr').querySelector('.mk'); i.disabled = !v; if (!v) { i.value = ''; delete ex.marks[sid] } save(); return }
+            const b = e.target.closest('button[data-tab],button[data-do]'); if (!b) return; const d = b.dataset; let an = 0;
+            if (d.tab) { S.tab = d.tab; load().catch(() => 0).then(() => render(1)); return } ACT[d.do](d.id); save(); if (S.user) render(an)
+        });
+        document.addEventListener('click', e => { const c = e.target.closest('.card'); if (!c || e.target.closest('input,select,textarea,button,.sheet') || matchMedia('(prefers-reduced-motion:reduce)').matches) return; const r = c.getBoundingClientRect(), s = document.createElement('span'); s.className = 'rip'; s.style.left = e.clientX - r.left + 'px'; s.style.top = e.clientY - r.top + 'px'; c.appendChild(s); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); setTimeout(() => s.remove(), 700) });
+        document.addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (f.id == 'lf') return login(f); H[f.dataset.act](new FormData(f), f); save(); render() });
+        document.addEventListener('change', e => { const t = e.target; if (t.id == 'sub') { S.sub = t.value; render() } else if (t.id == 'exm') { S.ex = +t.value; render() } else if (t.name == 'nodue') { $('#dd').disabled = t.checked } else if (t.dataset.mk) { const ex = db.exams.find(z => z.id == S.ex), k = t.dataset.mk; if (t.value === '') delete ex.marks[k]; else { ex.marks[k] = Math.min(ex.max, Math.max(0, +t.value)); t.value = ex.marks[k] } save() } });
+        $('#l1').src = LOGO.dtc; $('#l2').src = LOGO.ipu; $('#biglogo').src = LOGO.dtc; $('#dm').onclick = () => { const d = $('#demo'); d.style.display = d.style.display == 'block' ? 'none' : 'block' };
+        setInterval(async () => { if (!S.user || S.tab != 'comm' || document.hidden) return; try { const r = await fetch('/api/messages'); if (!r.ok) return; const d = await r.json(), sig = a => a.map(x => x.id).join(); if (sig(d) !== sig(db.messages)) { db.messages = d; paintMsgs() } } catch (e) { } }, 4000);
+    </script>
+</body>
+
+</html>
