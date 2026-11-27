@@ -17,14 +17,12 @@ copy .env.example .env         (Mac/Linux: cp .env.example .env)
 ```
 Open `.env`, paste your connection string into `MONGO_URI`, then:
 ```
-python app.py
-```
-Open http://localhost:5000. Demo data is created on first start.
+
 
 ## Logins (password for everyone: dtc@campus)
 - Student: aarav.sharma@dtc.edu.in
-- Faculty: 9000000001
-- Librarian: 9000000002
+- Faculty: omkar
+- Librarian: sharma
 
 ## Collections
 students, staff, subjects, log (attendance sheet), assigns, exams, books, issues, complaints, announcements, messages.
